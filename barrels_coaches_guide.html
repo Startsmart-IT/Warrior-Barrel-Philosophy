@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barrels — Coach's Guide · Winton Woods Warriors</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1a3a8f;
+    --green: #1db954;
+    --green-dark: #158a3e;
+    --attack: #22c55e;
+    --attack-glow: rgba(34,197,94,0.45);
+    --yellow: #facc15;
+    --red: #ef4444;
+    --bg: #08101e;
+    --card: #0d1828;
+    --card2: #0f1f35;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8eeff;
+    --muted: #7a8aaa;
+    --muted2: #b0c0df;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Barlow', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-bottom: 60px;
+  }
+
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(26,58,143,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(26,58,143,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events:none; z-index:0;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position:relative; z-index:10;
+    padding: 32px 24px 20px;
+    text-align:center;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(8,16,30,1) 0%, rgba(8,16,30,0) 100%);
+  }
+  .logo-row {
+    display:flex; align-items:center; justify-content:center; gap:20px;
+    margin-bottom:10px;
+  }
+  .logo-img {
+    width:70px; height:70px; object-fit:contain;
+    filter: drop-shadow(0 0 16px rgba(29,185,84,0.55));
+    animation: pulse-logo 3s ease-in-out infinite;
+  }
+  @keyframes pulse-logo {
+    0%,100% { filter: drop-shadow(0 0 16px rgba(29,185,84,0.55)); }
+    50%      { filter: drop-shadow(0 0 28px rgba(29,185,84,0.85)); }
+  }
+  .header-eyebrow {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.85rem; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--green); margin-bottom:6px;
+  }
+  .header-title {
+    font-family:'Bebas Neue',sans-serif;
+    font-size: clamp(2rem,5.5vw,3.2rem);
+    letter-spacing:.06em; line-height:1;
+    background: linear-gradient(135deg,#fff 25%,var(--green) 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .header-sub {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.88rem; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--muted); margin-top:5px;
+  }
+  .divider {
+    width:100px; height:2px;
+    background: linear-gradient(90deg,transparent,var(--green),transparent);
+    margin:14px auto 0;
+  }
+
+  /* ── LAYOUT ── */
+  .cg {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 28px 20px;
+    position: relative; z-index: 5;
+  }
+
+  /* ── VIEW TOGGLE ── */
+  .view-toggle {
+    display:flex; gap:0;
+    margin-bottom:1.75rem;
+    border:1px solid var(--border2);
+    border-radius:10px;
+    overflow:hidden;
+    width:fit-content;
+  }
+  .vt-btn {
+    padding:10px 22px;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.85rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--muted);
+    background:rgba(255,255,255,0.03);
+    border:none; cursor:pointer;
+    transition: all 0.18s;
+  }
+  .vt-btn:hover { background:rgba(255,255,255,0.07); color:#fff; }
+  .vt-btn.active { background:rgba(29,185,84,0.18); color:var(--green); }
+  .vt-btn:first-child { border-right:1px solid var(--border2); }
+
+  /* ── PHASE TABS ── */
+  .phase-tabs {
+    display:flex; gap:8px; margin-bottom:1.5rem; flex-wrap:wrap;
+  }
+  .pt-btn {
+    flex:1; min-width:120px;
+    padding:10px 8px;
+    border:1px solid var(--border2);
+    background:rgba(255,255,255,0.03);
+    border-radius:10px; cursor:pointer;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.85rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--muted);
+    transition: all 0.18s; text-align:center; line-height:1.3;
+  }
+  .pt-btn:hover { background:rgba(255,255,255,0.07); color:#fff; border-color:rgba(255,255,255,0.2); }
+  .pt-btn.active {
+    background:rgba(26,58,143,0.35);
+    border-color:var(--green);
+    color:#fff;
+    box-shadow: 0 0 14px rgba(29,185,84,0.25);
+  }
+  .pt-sub { font-size:.75rem; display:block; opacity:0.65; font-weight:400; margin-top:2px; letter-spacing:.05em; }
+
+  /* ── SECTIONS ── */
+  .section { display:none; }
+  .section.vis { display:block; }
+
+  /* ── INTENT BAR ── */
+  .intent-bar {
+    background: linear-gradient(135deg,rgba(29,185,84,0.1) 0%,rgba(26,58,143,0.15) 100%);
+    border-left:3px solid var(--green);
+    border-radius:0 10px 10px 0;
+    padding:0.9rem 1.1rem;
+    margin-bottom:1.25rem;
+  }
+  .intent-label {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em;
+    color:var(--green); margin-bottom:4px;
+  }
+  .intent-text { font-size:.9rem; color:var(--muted2); line-height:1.6; }
+
+  /* ── CARDS ── */
+  .card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:1rem 1.25rem;
+    margin-bottom:10px;
+    transition: border-color .2s;
+  }
+  .card:hover { border-color:var(--border2); }
+
+  .card-hd { display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+
+  /* chips */
+  .chip {
+    display:inline-flex; align-items:center; justify-content:center;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    padding:3px 11px; border-radius:20px;
+  }
+  .chip-teal    { background:rgba(29,185,84,0.15);  color:var(--green);  border:1px solid rgba(29,185,84,0.3); }
+  .chip-amber   { background:rgba(250,204,21,0.12); color:var(--yellow); border:1px solid rgba(250,204,21,0.3); }
+  .chip-coral   { background:rgba(239,68,68,0.13);  color:var(--red);    border:1px solid rgba(239,68,68,0.3); }
+  .chip-purple  { background:rgba(139,92,246,0.13); color:#a78bfa;       border:1px solid rgba(139,92,246,0.3); }
+  .chip-gray    { background:rgba(255,255,255,0.06); color:var(--muted); border:1px solid var(--border2); }
+
+  .card-title { font-family:'Barlow Condensed',sans-serif; font-size:1rem; font-weight:700; color:#fff; letter-spacing:.03em; }
+  .card-body  { font-size:.9rem; color:var(--muted2); line-height:1.65; }
+
+  /* cue list */
+  .cue-list { list-style:none; margin-top:10px; }
+  .cue-item {
+    display:flex; gap:10px; padding:7px 0;
+    border-bottom:1px solid var(--border);
+    font-size:.88rem; align-items:flex-start;
+  }
+  .cue-item:last-child { border-bottom:none; }
+  .cue-quote { font-size:.9rem; color:#fff; font-weight:500; flex:1; line-height:1.45; }
+  .cue-dot   { width:5px; height:5px; border-radius:50%; background:var(--green); flex-shrink:0; margin-top:8px; }
+  .cue-sub   { font-size:.76rem; color:var(--muted); margin-top:3px; }
+
+  /* mistake grid */
+  .mistake-row {
+    display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;
+  }
+  .mistake-half { border-radius:8px; padding:10px 12px; font-size:.84rem; line-height:1.55; }
+  .mistake-bad  { background:rgba(239,68,68,0.1);  color:#fca5a5; border:1px solid rgba(239,68,68,0.2); }
+  .mistake-good { background:rgba(29,185,84,0.1);  color:#86efac; border:1px solid rgba(29,185,84,0.2); }
+  .mistake-label {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.07em;
+    margin-bottom:4px; opacity:0.8;
+  }
+  .mistake-bad  .mistake-label { color:var(--red); }
+  .mistake-good .mistake-label { color:var(--green); }
+
+  /* divider */
+  .divider { border:none; border-top:1px solid var(--border); margin:1.5rem 0; }
+
+  /* ── CUE CARDS VIEW ── */
+  .cue-card-grid  { display:flex; flex-direction:column; gap:10px; }
+  .cue-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px; padding:1rem 1.25rem;
+    transition: border-color .2s;
+  }
+  .cue-card:hover { border-color:var(--border2); }
+  .cc-phase {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:1rem; letter-spacing:.12em;
+    color:var(--green); margin-bottom:12px;
+  }
+  .cc-cues  { display:flex; flex-direction:column; gap:12px; }
+  .cc-cue   { display:flex; gap:8px; align-items:flex-start; }
+  .cc-bullet { font-size:.9rem; color:var(--green); flex-shrink:0; margin-top:2px; }
+  .cc-text  { font-size:.9rem; color:#fff; font-weight:600; line-height:1.4; margin-bottom:3px; }
+  .cc-why   { font-size:.78rem; color:var(--muted); line-height:1.45; margin-bottom:4px; }
+
+  /* view-cues intro text */
+  .cues-intro { font-size:.9rem; color:var(--muted2); margin-bottom:1.25rem; line-height:1.6; }
+
+  /* footer */
+  footer {
+    text-align:center; padding:18px;
+    font-family:'Barlow Condensed',sans-serif; font-size:.76rem; letter-spacing:.1em;
+    color:var(--muted); border-top:1px solid var(--border);
+    position:relative; z-index:5; margin-top:40px;
+  }
+
+  @media(max-width:520px){
+    .mistake-row { grid-template-columns:1fr; }
+    .pt-btn { min-width:100px; }
+    .header-title { font-size:1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-row">
+    <!-- Warriors wordmark / logo placeholder -->
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="32,4 60,20 60,44 32,60 4,44 4,20" fill="rgba(26,58,143,0.6)" stroke="#1db954" stroke-width="2"/>
+      <text x="32" y="38" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="22" fill="#1db954" letter-spacing="1">W</text>
+    </svg>
+  </div>
+  <div class="header-eyebrow">Coach's Guide · Barrels</div>
+  <div class="header-title">Teaching the Mental Approach</div>
+  <div class="header-sub">Winton Woods Warriors Baseball &nbsp;·&nbsp; Coaches' Reference</div>
+  <div class="divider"></div>
+</header>
+
+<div class="cg">
+
+  <!-- intro -->
+  <p style="font-size:.9rem;color:var(--muted2);margin-bottom:1.75rem;line-height:1.6;">
+    For all coaches on staff. Switch between the full guide and quick cue cards using the toggle below.
+  </p>
+
+  <!-- VIEW TOGGLE -->
+  <div class="view-toggle">
+    <button class="vt-btn active" onclick="setView('full')" id="vbtn-full">Full guide</button>
+    <button class="vt-btn" onclick="setView('cues')" id="vbtn-cues">Quick cue cards</button>
+  </div>
+
+  <!-- ══ FULL GUIDE ══ -->
+  <div id="view-full">
+    <div class="phase-tabs">
+      <button class="pt-btn active" onclick="setPhase('hole')"   id="pb-hole">In the hole<span class="pt-sub">2 batters out</span></button>
+      <button class="pt-btn"        onclick="setPhase('ondeck')" id="pb-ondeck">On deck<span class="pt-sub">You're next</span></button>
+      <button class="pt-btn"        onclick="setPhase('box')"    id="pb-box">In the box<span class="pt-sub">It's go time</span></button>
+      <button class="pt-btn"        onclick="setPhase('yesno')"  id="pb-yesno">YES YES No<span class="pt-sub">The decision</span></button>
+    </div>
+
+    <!-- IN THE HOLE -->
+    <div class="section vis" id="sec-hole">
+      <div class="intent-bar">
+        <div class="intent-label">Coaching intent for this phase</div>
+        <div class="intent-text">Get every hitter mentally active before they step in. This phase is wasted on most teams. Your job is to make it intentional — give them a job to do, not a place to wait.</div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="chip chip-teal">Teach this first</span><span class="card-title">The observer mindset</span></div>
+        <div class="card-body">Players in the hole should be scouts, not spectators. Teach them to watch the pitcher with a specific checklist — not just "watch the pitcher." Vague instruction creates passive players. Give them three questions to answer before they step to the on-deck circle.
+          <ul class="cue-list">
+            <li class="cue-item"><span class="cue-dot"></span><div><div class="cue-quote">"What's his go-to pitch and what does he throw with two strikes?"</div></div></li>
+            <li class="cue-item"><span class="cue-dot"></span><div><div class="cue-quote">"Is he throwing first-pitch strikes?"</div></div></li>
+            <li class="cue-item"><span class="cue-dot"></span><div><div class="cue-quote">"Where is he living — inside, away, up, down?"</div></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="chip chip-amber">Key teaching cues</span><span class="card-title">What to say to your players</span></div>
+        <div class="card-body">
+          <ul class="cue-list">
+            <li class="cue-item"><span class="cue-dot"></span><div><div class="cue-quote">"What did you see? What's he throwing?"</div><div class="cue-sub">Ask them — don't tell them. Forces active observation.</div></div></li>
+            <li class="cue-item"><span class="cue-dot"></span><div><div class="cue-quote">"What pitch are you sitting on? Own it right now."</div><div class="cue-sub">Establishes plan early. Locks in intent before on-deck.</div></div></li>
+            <li class="cue-item"><span class="cue-dot"></span><div><div class="cue-quote">"You are a hitter. Walk up there like you own that box."</div><div class="cue-sub">Identity cue. Especially critical after a previous tough at-bat.</div></div></li>
+            <li class="cue-item"><span class="cue-dot"></span><div><div class="cue-quote">"Slow your breathing. Get your body right."</div><div class="cue-sub">Physical readiness. Anxious hitters arrive late mentally and physically.</div></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="chip chip-coral">Common mistakes to correct</span></div>
+        <div class="card-body">
+          <div class="mistake-row">
+            <div class="mistake-half mistake-bad"><div class="mistake-label">What you'll see</div>Player staring at their bat, talking to teammates, zoned out.</div>
+            <div class="mistake-half mistake-good"><div class="mistake-label">What to do</div>Give them a specific job: "Tell me three things about this pitcher before you're on deck."</div>
+          </div>
+          <div class="mistake-row" style="margin-top:8px;">
+            <div class="mistake-half mistake-bad"><div class="mistake-label">What you'll see</div>Player hasn't formed a plan. Steps in guessing.</div>
+            <div class="mistake-half mistake-good"><div class="mistake-label">What to do</div>Make plan-formation a habit. Ask them their pitch plan before they leave the hole — every at-bat.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ON DECK -->
+    <div class="section" id="sec-ondeck">
+      <div class="intent-bar">
+        <div class="intent-label">Coaching intent for this phase</div>
+        <div class="intent-text">The on-deck circle is physical and mental confirmation. They should be tracking the release point, taking purposeful swings, and visualizing contact — not just loosening up aimlessly.</div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="chip chip-teal">Teach this first</span><span class="card-title">Purposeful movement</span></div>
+        <div class="card-body">Every swing in the on-deck circle should simulate the pitch they're planning to attack. Not generic swings — swings with a picture in mind. Teach your players to visualize contact on a fastball before they step in. The body should already know what it's doing when the first pitch arrives.</div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="chip chip-amber">Key teaching cues</span><span class="card-title">What to say to your players</span></div>
+        <div class="card-body">
+          <ul class="cue-list">
+            <li class="cue-item"><span class="cue-dot"></span><div><div class="cue-quote">"Pick up the ball out of his hand right now. Watch every pitch."</div><div class="cue-sub">Keeps them actively tracking release point, not just warming up.</div></div></li>
+            <li class="cue-item"><span class="cue-dot"></span><div><div class="cue-quote">"Take swings on the pitch you want. See it, swing it."</div><div class="cue-sub">Connects physical prep to the mental plan formed in the hole.</div></div></li>
+            <li class="cue-item"><span class="cue-dot"></span><div><div class="cue-quote">"See yourself driving the fastball. Picture it leaving the bat."</div><div class="cue-sub">Visualization with specific intent — not generic positive thinking.</div></div></li>
+            <li class="cue-item"><span class="cue-dot"></span><div><div class="cue-quote">"What does the team need right now? Know your job."</div><div class="cue-sub">Situational awareness. Approach may shift based on game context.</div></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="chip chip-coral">Common mistakes to correct</span></div>
+        <div class="card-body">
+          <div class="mistake-row">
+            <div class="mistake-half mistake-bad"><div class="mistake-label">What you'll see</div>Player taking lazy half-swings, not tracking pitches at all.</div>
+            <div class="mistake-half mistake-good"><div class="mistake-label">What to do</div>Reset the standard: "Your on-deck routine is your last practice rep. Make it count."</div>
+          </div>
+          <div class="mistake-row" style="margin-top:8px;">
+            <div class="mistake-half mistake-bad"><div class="mistake-label">What you'll see</div>Player loses track of situation — wrong approach for the moment.</div>
+            <div class="mistake-half mistake-good"><div class="mistake-label">What to do</div>Coach calls out situation updates. On-deck player confirms what the team needs out loud.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IN THE BOX -->
+    <div class="section" id="sec-box">
+      <div class="intent-bar">
+        <div class="intent-label">Coaching intent for this phase</div>
+        <div class="intent-text">The box is where preparation becomes performance. Your players should arrive decisive, not arriving to figure it out. Coach body language and identity as much as mechanics here.</div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="chip chip-teal">Teach this first</span><span class="card-title">Step in with ownership</span></div>
+        <div class="card-body">Watch how your players walk into the box. Hesitation, head down, or a reactive setup all signal a defensive mindset before the first pitch is thrown. Teach them to step in with deliberate setup, locked in on the pitcher, and a clear plan already loaded. The at-bat begins when they step in — not when the ball is thrown.</div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="chip chip-amber">Key teaching cues</span><span class="card-title">What to say to your players</span></div>
+        <div class="card-body">
+          <ul class="cue-list">
+            <li class="cue-item"><span class="cue-dot"></span><div><div class="cue-quote">"Step in like you own it. That box is yours."</div><div class="cue-sub">Identity and body language. Sets competitive tone before pitch one.</div></div></li>
+            <li class="cue-item"><span class="cue-dot"></span><div><div class="cue-quote">"Stay connected — eyes, hands, hips. One piece."</div><div class="cue-sub">Mechanical reminder reinforcing the mental approach. One fluid action, not three thoughts.</div></div></li>
+            <li class="cue-item"><span class="cue-dot"></span><div><div class="cue-quote">"Hunt the fastball. Be ready to do damage."</div><div class="cue-sub">Keeps approach aggressive. Hitter mentality, not survivor mentality.</div></div></li>
+            <li class="cue-item"><span class="cue-dot"></span><div><div class="cue-quote">"Short memory. This pitch is the only pitch."</div><div class="cue-sub">Between-pitch reset. Use after a missed pitch or called strike.</div></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="chip chip-coral">Common mistakes to correct</span></div>
+        <div class="card-body">
+          <div class="mistake-row">
+            <div class="mistake-half mistake-bad"><div class="mistake-label">What you'll see</div>Player arrives passive — waiting to react rather than hunting.</div>
+            <div class="mistake-half mistake-good"><div class="mistake-label">What to do</div>Check their plan before they step in: "What are you sitting on?" No plan = send them back mentally.</div>
+          </div>
+          <div class="mistake-row" style="margin-top:8px;">
+            <div class="mistake-half mistake-bad"><div class="mistake-label">What you'll see</div>Player carries previous pitch into the next one — head drops, setup gets sloppy.</div>
+            <div class="mistake-half mistake-good"><div class="mistake-label">What to do</div>Establish a between-pitch reset routine. Step out, breathe, step back in fresh. Drill it in practice.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- YES YES NO -->
+    <div class="section" id="sec-yesno">
+      <div class="intent-bar">
+        <div class="intent-label">Coaching intent for this phase</div>
+        <div class="intent-text">Most hitters are reactive — they wait and decide. YES YES No flips this. Your job is to shift every player from a reactor to a committed attacker who only says No when forced to.</div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="chip chip-teal">Teach this first</span><span class="card-title">Why early commitment wins</span></div>
+        <div class="card-body">The fastball exposes late deciders. If a hitter waits to see the pitch before committing, they are already behind. YES YES No trains them to commit at YES 1 — pitch recognition from the hand — so by YES 2, they are driving through the ball, not catching up to it. The No is control, not passivity. It means they chose not to swing on their terms.</div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="chip chip-amber">Key teaching cues</span><span class="card-title">What to say to your players</span></div>
+        <div class="card-body">
+          <ul class="cue-list">
+            <li class="cue-item"><span class="cue-dot"></span><div><div class="cue-quote">"Is this your pitch? Decide early — out of his hand."</div><div class="cue-sub">Trains YES 1. Gets them reading pitch type at release, not halfway to the plate.</div></div></li>
+            <li class="cue-item"><span class="cue-dot"></span><div><div class="cue-quote">"Is it in your zone? Confirm it and go."</div><div class="cue-sub">YES 2. Confirm location — then full commitment. No half-swings.</div></div></li>
+            <li class="cue-item"><span class="cue-dot"></span><div><div class="cue-quote">"You said No — good. That was discipline, not fear."</div><div class="cue-sub">Reinforces No as an active decision. Takes the stigma off a called strike on a pitcher's pitch.</div></div></li>
+            <li class="cue-item"><span class="cue-dot"></span><div><div class="cue-quote">"Two strikes — same approach, bigger zone. Still a hitter."</div><div class="cue-sub">2-strike adjustment without losing the aggressive mindset.</div></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="chip chip-purple">How to drill this in practice</span></div>
+        <div class="card-body">
+          <ul class="cue-list">
+            <li class="cue-item"><span class="cue-dot"></span><div>Call out "YES 1" or "No" as pitches are thrown in BP — have players verbalize their decision out loud before the ball reaches the plate.</div></li>
+            <li class="cue-item"><span class="cue-dot"></span><div>Use colored ball drills or different pitch types to force the YES/No read at the release point — not mid-flight.</div></li>
+            <li class="cue-item"><span class="cue-dot"></span><div>After each BP round, ask: "What pitch did you sit on? Did you get it? Did you drive it?" Hold them accountable to the plan.</div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><span class="chip chip-coral">Common mistakes to correct</span></div>
+        <div class="card-body">
+          <div class="mistake-row">
+            <div class="mistake-half mistake-bad"><div class="mistake-label">What you'll see</div>Hitter swings at anything near the zone — no filter on YES 2.</div>
+            <div class="mistake-half mistake-good"><div class="mistake-label">What to do</div>"That is his pitch, not yours. Say No to that." Draw the zone together with the player.</div>
+          </div>
+          <div class="mistake-row" style="margin-top:8px;">
+            <div class="mistake-half mistake-bad"><div class="mistake-label">What you'll see</div>With two strikes, player goes completely defensive — shrinks.</div>
+            <div class="mistake-half mistake-good"><div class="mistake-label">What to do</div>"Expand the zone, not your mind. You are still a hitter. Protect — but attack anything you can drive."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /view-full -->
+
+  <!-- ══ QUICK CUE CARDS ══ -->
+  <div id="view-cues" style="display:none;">
+    <p class="cues-intro">Fast-access cues for every phase. Use these on the sideline, in the dugout, or to brief your staff before a game.</p>
+    <div class="cue-card-grid">
+      <div class="cue-card">
+        <div class="cc-phase">⚾ In the hole</div>
+        <div class="cc-cues">
+          <div class="cc-cue"><div class="cc-bullet">▸</div><div><div class="cc-text">"What did you see? What's he throwing?"</div><div class="cc-why">Forces active observation. Ask — don't tell.</div><span class="chip chip-teal" style="font-size:.68rem;padding:2px 8px;margin-top:4px;display:inline-flex;">Observer</span></div></div>
+          <div class="cc-cue"><div class="cc-bullet">▸</div><div><div class="cc-text">"What pitch are you sitting on? Own it right now."</div><div class="cc-why">Establishes plan before on-deck. Locks intent early.</div><span class="chip chip-amber" style="font-size:.68rem;padding:2px 8px;margin-top:4px;display:inline-flex;">Plan</span></div></div>
+          <div class="cc-cue"><div class="cc-bullet">▸</div><div><div class="cc-text">"You are a hitter. Walk up there like you own that box."</div><div class="cc-why">Identity cue. Critical after a tough previous at-bat.</div><span class="chip chip-purple" style="font-size:.68rem;padding:2px 8px;margin-top:4px;display:inline-flex;">Identity</span></div></div>
+        </div>
+      </div>
+      <div class="cue-card">
+        <div class="cc-phase">🔁 On deck</div>
+        <div class="cc-cues">
+          <div class="cc-cue"><div class="cc-bullet">▸</div><div><div class="cc-text">"Pick up the ball out of his hand right now."</div><div class="cc-why">Active tracking. Release point, every pitch.</div><span class="chip chip-teal" style="font-size:.68rem;padding:2px 8px;margin-top:4px;display:inline-flex;">Focus</span></div></div>
+          <div class="cc-cue"><div class="cc-bullet">▸</div><div><div class="cc-text">"Take swings on the pitch you want. See it, swing it."</div><div class="cc-why">Connects physical prep to mental plan.</div><span class="chip chip-amber" style="font-size:.68rem;padding:2px 8px;margin-top:4px;display:inline-flex;">Prep</span></div></div>
+          <div class="cc-cue"><div class="cc-bullet">▸</div><div><div class="cc-text">"What does the team need right now? Know your job."</div><div class="cc-why">Situational awareness. Approach may shift.</div><span class="chip chip-gray" style="font-size:.68rem;padding:2px 8px;margin-top:4px;display:inline-flex;">Situational</span></div></div>
+        </div>
+      </div>
+      <div class="cue-card">
+        <div class="cc-phase">🎯 In the box</div>
+        <div class="cc-cues">
+          <div class="cc-cue"><div class="cc-bullet">▸</div><div><div class="cc-text">"Step in like you own it. That box is yours."</div><div class="cc-why">Body language and identity. Sets tone pre-pitch.</div><span class="chip chip-purple" style="font-size:.68rem;padding:2px 8px;margin-top:4px;display:inline-flex;">Identity</span></div></div>
+          <div class="cc-cue"><div class="cc-bullet">▸</div><div><div class="cc-text">"Stay connected — eyes, hands, hips. One piece."</div><div class="cc-why">Mechanical + mental. One fluid thought, not three.</div><span class="chip chip-teal" style="font-size:.68rem;padding:2px 8px;margin-top:4px;display:inline-flex;">Mechanics</span></div></div>
+          <div class="cc-cue"><div class="cc-bullet">▸</div><div><div class="cc-text">"Hunt the fastball. Be ready to do damage."</div><div class="cc-why">Aggressive mindset. Hitter, not survivor.</div><span class="chip chip-amber" style="font-size:.68rem;padding:2px 8px;margin-top:4px;display:inline-flex;">Attack</span></div></div>
+          <div class="cc-cue"><div class="cc-bullet">▸</div><div><div class="cc-text">"Short memory. This pitch is the only pitch."</div><div class="cc-why">Between-pitch reset. Use after a miss or called strike.</div><span class="chip chip-coral" style="font-size:.68rem;padding:2px 8px;margin-top:4px;display:inline-flex;">Reset</span></div></div>
+        </div>
+      </div>
+      <div class="cue-card">
+        <div class="cc-phase">⚔️ YES YES No</div>
+        <div class="cc-cues">
+          <div class="cc-cue"><div class="cc-bullet">▸</div><div><div class="cc-text">"Is this your pitch? Decide early — out of his hand."</div><div class="cc-why">YES 1. Read pitch type at release, not mid-flight.</div><span class="chip chip-teal" style="font-size:.68rem;padding:2px 8px;margin-top:4px;display:inline-flex;">YES 1</span></div></div>
+          <div class="cc-cue"><div class="cc-bullet">▸</div><div><div class="cc-text">"Is it in your zone? Confirm it and go."</div><div class="cc-why">YES 2. Location confirmed — full commitment, no half-swings.</div><span class="chip chip-amber" style="font-size:.68rem;padding:2px 8px;margin-top:4px;display:inline-flex;">YES 2</span></div></div>
+          <div class="cc-cue"><div class="cc-bullet">▸</div><div><div class="cc-text">"You said No — good. That was discipline, not fear."</div><div class="cc-why">Reinforce No as an active choice. Remove the stigma.</div><span class="chip chip-coral" style="font-size:.68rem;padding:2px 8px;margin-top:4px;display:inline-flex;">No</span></div></div>
+          <div class="cc-cue"><div class="cc-bullet">▸</div><div><div class="cc-text">"Two strikes — same approach, bigger zone. Still a hitter."</div><div class="cc-why">2-strike adjustment without losing aggressive identity.</div><span class="chip chip-gray" style="font-size:.68rem;padding:2px 8px;margin-top:4px;display:inline-flex;">2 strikes</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /view-cues -->
+
+</div><!-- /cg -->
+
+<footer>Winton Woods Warriors Baseball &nbsp;·&nbsp; Barrels &nbsp;·&nbsp; Coach's Guide</footer>
+
+<script>
+function setView(v){
+  document.getElementById('view-full').style.display = v==='full' ? 'block' : 'none';
+  document.getElementById('view-cues').style.display = v==='cues' ? 'block' : 'none';
+  document.getElementById('vbtn-full').classList.toggle('active', v==='full');
+  document.getElementById('vbtn-cues').classList.toggle('active', v==='cues');
+}
+function setPhase(p){
+  ['hole','ondeck','box','yesno'].forEach(id=>{
+    document.getElementById('sec-'+id).classList.toggle('vis', id===p);
+    document.getElementById('pb-'+id).classList.toggle('active', id===p);
+  });
+}
+</script>
+</body>
+</html>
